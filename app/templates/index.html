@@ -22,6 +22,9 @@
         {% else %}
           <a href="/login" class="login-btn">LOGIN</a>
         {% endif %}
+        <button type="button" class="icon-btn cart-trigger" id="open-cart-btn" title="カートを表示">
+          🛒 <span class="cart-count">{{ cart_items|length }}</span>
+        </button>
       </div>
     </div>
     <div class="hero-title">
@@ -65,8 +68,8 @@
             <div class="item-name">{{ item['name'] }}</div>
             <div class="item-price">¥{{ "{:,}".format(item['price']) }}</div>
           </div>
-          <form action="/buy/{{ item['id'] }}" method="post">
-            <button type="submit" class="buy-btn">BUY</button>
+          <form action="/cart/add/{{ item['id'] }}" method="post">
+            <button type="submit" class="buy-btn">ADD TO CART</button>
           </form>
         </div>
       </div>
@@ -75,5 +78,60 @@
       {% endfor %}
     </div>
   </main>
+
+  <!-- カート一覧モーダル -->
+  <div id="cart-modal" class="cart-modal-overlay" style="display: {{ 'flex' if open_cart else 'none' }};">
+    <div class="cart-modal-box">
+      <div class="cart-modal-header">
+        <h2>SHOPPING CART ({{ cart_items|length }})</h2>
+        <button type="button" id="close-cart-btn" class="cart-close-btn">✕</button>
+      </div>
+
+      <div class="cart-modal-body">
+        {% if cart_items %}
+          <ul class="cart-list">
+            {% for c_item in cart_items %}
+            <li class="cart-list-item">
+              <div class="cart-item-left">
+                <span class="cart-color-dot" style="background-color: {{ c_item['image_color'] }};"></span>
+                <div>
+                  <div class="cart-item-name">{{ c_item['name'] }}</div>
+                  <div class="cart-item-price">¥{{ "{:,}".format(c_item['price']) }}</div>
+                </div>
+              </div>
+              <form action="/cart/remove/{{ c_item['cart_index'] }}" method="post">
+                <button type="submit" class="cart-remove-btn">削除</button>
+              </form>
+            </li>
+            {% endfor %}
+          </ul>
+
+          <div class="cart-summary">
+            <span>TOTAL</span>
+            <strong>¥{{ "{:,}".format(cart_total) }}</strong>
+          </div>
+
+          <form action="/checkout" method="post">
+            <button type="submit" class="checkout-btn">PURCHASE（購入する）</button>
+          </form>
+        {% else %}
+          <p class="cart-empty">カートに商品は入っていません。</p>
+        {% endif %}
+      </div>
+    </div>
+  </div>
+
+  <script>
+    const cartModal = document.getElementById("cart-modal");
+    document.getElementById("open-cart-btn").addEventListener("click", () => {
+      cartModal.style.display = "flex";
+    });
+    document.getElementById("close-cart-btn").addEventListener("click", () => {
+      cartModal.style.display = "none";
+    });
+    cartModal.addEventListener("click", (e) => {
+      if (e.target === cartModal) cartModal.style.display = "none";
+    });
+  </script>
 </body>
 </html>

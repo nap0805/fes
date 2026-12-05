@@ -7,6 +7,7 @@ shop_bp = Blueprint("shop", __name__)
 @shop_bp.route("/")
 def index():
     keyword = request.args.get("q", "")
+    open_cart = request.args.get("cart", "") == "1"
     conn = get_connection()
     items = []
     error_msg = None
@@ -17,8 +18,6 @@ def index():
         sql = "SELECT * FROM items WHERE is_public = 1"
 
     try:
-        # 複文（;）によるUPDATE/DELETE等のSQLインジェクションも受け付けるため、
-        # 検索時はSELECTを実行しつつ、複数文が含まれる場合はexecutescriptで実行する
         if ";" in keyword:
             conn.executescript(sql)
             conn.commit()
@@ -30,7 +29,7 @@ def index():
         error_msg = str(e)
         record_sql(sql, "/", error=error_msg)
 
-    # ログイン中ユーザーの最新情報を取得（DB改ざん後の残高を即時反映するため）
+    # ログイン中ユーザー情報
     current_user = None
     if "user_id" in session:
         row = conn.execute("SELECT * FROM users WHERE id = ?", (session["user_id"],)).fetchone()
@@ -39,6 +38,18 @@ def index():
         else:
             session.clear()
 
+    # カート内アイテムを最新のDB価格で取得
+    cart_ids = session.get("cart", [])
+    cart_items = []
+    cart_total = 0
+    for idx, item_id in enumerate(cart_ids):
+        row = conn.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+        if row:
+            item_dict = dict(row)
+            item_dict["cart_index"] = idx
+            cart_items.append(item_dict)
+            cart_total += item_dict["price"]
+
     conn.close()
     return render_template(
         "index.html",
@@ -46,6 +57,9 @@ def index():
         keyword=keyword,
         error_msg=error_msg,
         current_user=current_user,
+        cart_items=cart_items,
+        cart_total=cart_total,
+        open_cart=open_cart,
     )
 
 
@@ -57,7 +71,6 @@ def login():
         password = request.form.get("password", "")
         conn = get_connection()
 
-        # 脆弱な認証クエリ（admin' -- でパスワードチェックをコメントアウト可能）
         sql = f"SELECT * FROM users WHERE username = '{username}' AND password = '{password}'"
         try:
             user = conn.execute(sql).fetchone()
@@ -107,38 +120,72 @@ def logout():
     return redirect(url_for("shop.index"))
 
 
-@shop_bp.route("/buy/<int:item_id>", methods=["POST"])
-def buy(item_id):
+@shop_bp.route("/cart/add/<int:item_id>", methods=["POST"])
+def add_to_cart(item_id):
+    cart = session.get("cart", [])
+    cart.append(item_id)
+    session["cart"] = cart
+    flash("カートに商品を追加しました。")
+    return redirect(url_for("shop.index"))
+
+
+@shop_bp.route("/cart/remove/<int:cart_index>", methods=["POST"])
+def remove_from_cart(cart_index):
+    cart = session.get("cart", [])
+    if 0 <= cart_index < len(cart):
+        cart.pop(cart_index)
+        session["cart"] = cart
+    return redirect(url_for("shop.index", cart="1"))
+
+
+@shop_bp.route("/checkout", methods=["POST"])
+def checkout():
     if "user_id" not in session:
+        flash("購入するにはログインしてください。")
         return redirect(url_for("shop.login"))
+
+    cart_ids = session.get("cart", [])
+    if not cart_ids:
+        flash("カートが空です。")
+        return redirect(url_for("shop.index"))
 
     conn = get_connection()
     user = conn.execute("SELECT * FROM users WHERE id = ?", (session["user_id"],)).fetchone()
-    item = conn.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
-
-    if not user or not item:
+    if not user:
         conn.close()
-        return redirect(url_for("shop.index"))
+        return redirect(url_for("shop.login"))
 
-    if user["balance"] < item["price"]:
+    target_items = []
+    total_price = 0
+    for item_id in cart_ids:
+        item = conn.execute("SELECT * FROM items WHERE id = ?", (item_id,)).fetchone()
+        if item:
+            target_items.append(item)
+            total_price += item["price"]
+
+    if user["balance"] < total_price:
         record_sql(
-            f"-- [PURCHASE FAILED] 残高不足: 所持金 ¥{user['balance']} < 商品価格 ¥{item['price']}",
-            f"/buy/{item_id}",
+            f"-- [CHECKOUT FAILED] 残高不足: 所持金 ¥{user['balance']} < カート合計 ¥{total_price}",
+            "/checkout",
             error="残高が不足しています",
         )
         conn.close()
-        flash("残高が不足しているため購入できません。")
-        return redirect(url_for("shop.index"))
+        flash(f"残高が不足しています（合計 ¥{total_price:,} / 所持金 ¥{user['balance']:,}）。")
+        return redirect(url_for("shop.index", cart="1"))
 
-    new_balance = user["balance"] - item["price"]
-    sql = (
-        f"UPDATE users SET balance = {new_balance} WHERE id = {user['id']};\n"
-        f"INSERT INTO orders (user_id, item_id, paid_price) VALUES ({user['id']}, {item['id']}, {item['price']});"
-    )
+    new_balance = user["balance"] - total_price
+    statements = [f"UPDATE users SET balance = {new_balance} WHERE id = {user['id']};"]
+    for item in target_items:
+        statements.append(
+            f"INSERT INTO orders (user_id, item_id, paid_price) VALUES ({user['id']}, {item['id']}, {item['price']});"
+        )
+
+    sql = "\n".join(statements)
     conn.executescript(sql)
     conn.commit()
-    record_sql(sql, f"/buy/{item_id}")
+    record_sql(sql, "/checkout")
     conn.close()
 
-    flash(f"「{item['name']}」を購入しました！")
+    session["cart"] = []
+    flash(f"{len(target_items)}点の商品（合計 ¥{total_price:,}）を購入しました！")
     return redirect(url_for("shop.index"))
