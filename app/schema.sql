@@ -33,44 +33,44 @@ INSERT INTO users (username, password, role, balance) VALUES
 ('guest', 'guest123', 'user', 10000),
 ('alice', 'alice_pw', 'user', 25000);
 
--- TOPS (01〜05: 公開, 06: 非公開)
+-- TOPS (01〜06)
 INSERT INTO items (name, category, price, is_public, image_file) VALUES
-('Heavyweight Boxy Tee', 'TOPS', 8800, 1, 'tops_01.jpg'),
-('Organic Cotton Relaxed Shirt', 'TOPS', 15400, 1, 'tops_02.jpg'),
-('Merino Wool Crewneck Knit', 'TOPS', 19800, 1, 'tops_03.jpg'),
-('Garment Dyed Sweatshirt', 'TOPS', 14300, 1, 'tops_04.jpg'),
-('Minimalist Stand Collar Blouson', 'TOPS', 26400, 1, 'tops_05.jpg'),
-('Prototype Cyber Shell Jacket [SECRET]', 'TOPS', 500000, 0, 'tops_06.jpg');
+('Bird Print Oversized Tee', 'TOPS', 8800, 1, 'tops_01.jpg'),
+('Street Graphic Relaxed Tee', 'TOPS', 9900, 1, 'tops_02.jpg'),
+('Vintage Print Black Tee', 'TOPS', 11000, 1, 'tops_03.jpg'),
+('Message Print White Tee', 'TOPS', 8500, 1, 'tops_04.jpg'),
+('Taupe Heavyweight Sweatshirt', 'TOPS', 15400, 1, 'tops_05.jpg'),
+('Dusty Pink Relaxed Sweatshirt', 'TOPS', 14800, 1, 'tops_06.jpg');
 
--- PANTS (01〜04: 公開, 05: 非公開)
+-- PANTS (01〜05)
 INSERT INTO items (name, category, price, is_public, image_file) VALUES
-('Wide Tapered Chino Trousers', 'PANTS', 17600, 1, 'pants_01.jpg'),
-('Pleated Wool Dress Slacks', 'PANTS', 22000, 1, 'pants_02.jpg'),
-('Raw Selvedge Straight Denim', 'PANTS', 24200, 1, 'pants_03.jpg'),
-('Ripstop Utility Cargo Pants', 'PANTS', 19800, 1, 'pants_04.jpg'),
-('Zero-Day Tactical Trousers [SECRET]', 'PANTS', 450000, 0, 'pants_05.jpg');
+('Tapered Olive Chino Pants', 'PANTS', 17600, 1, 'pants_01.jpg'),
+('Black Wide Leg Trousers', 'PANTS', 22000, 1, 'pants_02.jpg'),
+('Cream Wide Pleated Pants', 'PANTS', 24200, 1, 'pants_03.jpg'),
+('Teal Relaxed Easy Pants', 'PANTS', 16500, 1, 'pants_04.jpg'),
+('Camel Straight Chino Pants', 'PANTS', 18700, 1, 'pants_05.jpg');
 
--- BAGS (01〜04: 公開, 05: 非公開)
+-- BAGS (01〜05)
 INSERT INTO items (name, category, price, is_public, image_file) VALUES
-('Minimal Leather Tote', 'BAGS', 14800, 1, 'bags_01.jpg'),
-('Canvas Everyday Shoulder', 'BAGS', 9800, 1, 'bags_02.jpg'),
-('Structured Crossbody Bag', 'BAGS', 16500, 1, 'bags_03.jpg'),
-('Compact Utility Pouch', 'BAGS', 7400, 1, 'bags_04.jpg'),
-('Archive Limited Trunk [SECRET]', 'BAGS', 999999, 0, 'bags_05.jpg');
+('Croc-Embossed Leather Tote', 'BAGS', 24800, 1, 'bags_01.jpg'),
+('Burgundy Dome Handbag', 'BAGS', 19800, 1, 'bags_02.jpg'),
+('Structured Mini Crossbody', 'BAGS', 16500, 1, 'bags_03.jpg'),
+('Pastel Blue Canvas Tote', 'BAGS', 8800, 1, 'bags_04.jpg'),
+('Taupe Tall Leather Tote', 'BAGS', 27500, 1, 'bags_05.jpg');
 
--- SHOES (01〜04: 公開, 05: 非公開)
+-- SHOES (01〜05)
 INSERT INTO items (name, category, price, is_public, image_file) VALUES
-('Smooth Calf Leather Derby', 'SHOES', 33000, 1, 'shoes_01.jpg'),
-('Minimalist Court Sneakers', 'SHOES', 21000, 1, 'shoes_02.jpg'),
-('Suede Penny Loafers', 'SHOES', 28600, 1, 'shoes_03.jpg'),
-('Vibram Sole Trekking Boots', 'SHOES', 38500, 1, 'shoes_04.jpg'),
-('Stealth Carbon Runner [SECRET]', 'SHOES', 600000, 0, 'shoes_05.jpg');
+('Grey Knit Running Sneakers', 'SHOES', 19800, 1, 'shoes_01.jpg'),
+('Croc-Textured Bit Loafers', 'SHOES', 28600, 1, 'shoes_02.jpg'),
+('Pointed-Toe Stiletto Heels', 'SHOES', 26400, 1, 'shoes_03.jpg'),
+('Retro Court Low Sneakers', 'SHOES', 22000, 1, 'shoes_04.jpg'),
+('Tan Canvas High-Top Sneakers', 'SHOES', 15400, 1, 'shoes_05.jpg');
 
--- ACCESSORIES (01〜05: 公開, 06: 非公開)
+-- ACCESSORIES (01〜06)
 INSERT INTO items (name, category, price, is_public, image_file) VALUES
-('Brushed Silver Signet Ring', 'ACCESSORIES', 11000, 1, 'accessories_01.jpg'),
-('Italian Leather Slim Belt', 'ACCESSORIES', 12100, 1, 'accessories_02.jpg'),
-('Acetate Frame Sunglasses', 'ACCESSORIES', 18700, 1, 'accessories_03.jpg'),
-('Ribbed Cashmere Beanie', 'ACCESSORIES', 9900, 1, 'accessories_04.jpg'),
-('Chronograph Minimal Watch', 'ACCESSORIES', 42000, 1, 'accessories_05.jpg'),
-('Admin Master Key Card [SECRET]', 'ACCESSORIES', 999999, 0, 'accessories_06.jpg');
+('Emerald Pendant Gold Necklace', 'ACCESSORIES', 34000, 1, 'accessories_01.jpg'),
+('Pearl & Chain Layered Necklace', 'ACCESSORIES', 18700, 1, 'accessories_02.jpg'),
+('Pave Round Pendant Necklace', 'ACCESSORIES', 29700, 1, 'accessories_03.jpg'),
+('Signet & Stone Silver Rings', 'ACCESSORIES', 14300, 1, 'accessories_04.jpg'),
+('Vintage Gemstone Cocktail Ring', 'ACCESSORIES', 38500, 1, 'accessories_05.jpg'),
+('Minimalist Metal Bangle Set', 'ACCESSORIES', 12100, 1, 'accessories_06.jpg');
