@@ -39,13 +39,15 @@
   </nav>
 
   <main class="container" id="items">
-    {% with messages = get_flashed_messages() %}
-      {% if messages %}
-        {% for msg in messages %}
-          <div class="flash-banner">{{ msg }}</div>
-        {% endfor %}
-      {% endif %}
-    {% endwith %}
+    {% if not open_cart %}
+      {% with messages = get_flashed_messages() %}
+        {% if messages %}
+          {% for msg in messages %}
+            <div class="flash-banner">{{ msg }}</div>
+          {% endfor %}
+        {% endif %}
+      {% endwith %}
+    {% endif %}
 
     {% if error_msg %}
       <div class="sql-error-banner">SQL Error: {{ error_msg }}</div>
@@ -107,6 +109,16 @@
       </div>
 
       <div class="cart-modal-body">
+        {% if open_cart %}
+          {% with messages = get_flashed_messages() %}
+            {% if messages %}
+              {% for msg in messages %}
+                <div class="cart-error-banner">{{ msg }}</div>
+              {% endfor %}
+            {% endif %}
+          {% endwith %}
+        {% endif %}
+
         {% if cart_items %}
           <ul class="cart-list">
             {% for c_item in cart_items %}

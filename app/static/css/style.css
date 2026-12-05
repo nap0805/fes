@@ -248,3 +248,13 @@ td.changed { animation: flashRed 1.5s ease; }
 .hero-title {
   margin-bottom: 100px;
 }
+/* --- カート内残高不足エラー表示 --- */
+.cart-error-banner {
+  background: #fee2e2;
+  color: #991b1b;
+  border-left: 4px solid #dc2626;
+  padding: 10px 12px;
+  font-size: 12px;
+  font-weight: 600;
+  margin-bottom: 14px;
+}
