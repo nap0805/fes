@@ -238,3 +238,13 @@ td.changed { animation: flashRed 1.5s ease; }
   grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
   gap: 20px;
 }
+/* --- トップヒーロー背景画像 (main_back.jpg) --- */
+.hero {
+  height: 360px;
+  background:
+    linear-gradient(rgba(0, 0, 0, 0.32), rgba(0, 0, 0, 0.38)),
+    url("../images/main_back.jpg") center / cover no-repeat;
+}
+.hero-title {
+  margin-bottom: 100px;
+}
