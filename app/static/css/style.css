@@ -89,3 +89,30 @@ td.changed { animation: flashRed 1.5s ease; }
   0% { background-color: #ef4444; color: #fff; }
   100% { background-color: transparent; }
 }
+/* --- フェーズ3追加スタイル --- */
+.user-badge {
+  background: rgba(17, 17, 17, 0.85); color: #fff; font-size: 11px;
+  padding: 7px 12px; letter-spacing: 0.04em; font-family: monospace;
+}
+.flash-banner {
+  background: #111; color: #fff; padding: 10px 14px; font-size: 13px; margin-bottom: 16px;
+}
+.item-info-row { display: flex; justify-content: space-between; align-items: center; }
+.buy-btn {
+  background: #111; color: #fff; border: none; padding: 6px 12px;
+  font-size: 11px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer;
+}
+.buy-btn:hover { background: #444; }
+
+.auth-wrapper { max-width: 720px; margin: 60px auto; padding: 0 20px; }
+.auth-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 24px; }
+.login-box { border: 1px solid #e5e7eb; padding: 28px; }
+.login-box h2 { font-size: 16px; letter-spacing: 0.12em; margin-bottom: 18px; }
+.auth-form { display: flex; flex-direction: column; gap: 10px; }
+.auth-form label { font-size: 11px; font-weight: 600; color: #555; text-transform: uppercase; }
+.auth-form input { padding: 10px; border: 1px solid #ccc; font-size: 13px; }
+.auth-submit {
+  margin-top: 8px; background: #111; color: #fff; border: none; padding: 11px;
+  font-size: 12px; font-weight: 600; letter-spacing: 0.08em; cursor: pointer;
+}
+.auth-submit.secondary { background: #374151; }

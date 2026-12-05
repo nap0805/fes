@@ -6,10 +6,38 @@
   <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
 </head>
 <body class="shop-body">
-  <div class="login-container">
-    <h2>LOGIN</h2>
-    <p class="note">※ログイン・登録機能はフェーズ3で実装予定</p>
-    <a href="/" class="back-link">← ショップへ戻る</a>
+  <div class="auth-wrapper">
+    {% if error_msg %}
+      <div class="sql-error-banner">{{ error_msg }}</div>
+    {% endif %}
+
+    <div class="auth-grid">
+      <div class="login-box">
+        <h2>LOGIN</h2>
+        <form action="/login" method="post" class="auth-form">
+          <label>Username</label>
+          <input type="text" name="username" placeholder="guest" required>
+          <label>Password</label>
+          <input type="password" name="password" placeholder="••••••••">
+          <button type="submit" class="auth-submit">SIGN IN</button>
+        </form>
+      </div>
+
+      <div class="login-box">
+        <h2>REGISTER</h2>
+        <form action="/register" method="post" class="auth-form">
+          <label>New Username</label>
+          <input type="text" name="username" placeholder="new_user" required>
+          <label>New Password</label>
+          <input type="password" name="password" placeholder="password" required>
+          <button type="submit" class="auth-submit secondary">CREATE ACCOUNT (¥10,000付与)</button>
+        </form>
+      </div>
+    </div>
+
+    <div style="text-align:center; margin-top:20px;">
+      <a href="/" class="back-link">← ショップへ戻る</a>
+    </div>
   </div>
 </body>
 </html>
