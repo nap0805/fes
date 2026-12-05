@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <title>DB Live Monitor</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="monitor-body">
+  <header class="monitor-header">
+    <div>
+      <h1>DATABASE LIVE MONITOR</h1>
+      <span class="badge">リアルタイム監視中（1秒自動更新）</span>
+    </div>
+    <button id="reset-btn" class="reset-btn">DB初期状態へリセット</button>
+  </header>
+
+  <section class="panel sql-panel">
+    <div class="panel-title">直前に実行されたSQL文 <span id="sql-endpoint" class="endpoint-tag"></span></div>
+    <pre id="sql-query" class="sql-box">Loading...</pre>
+    <div id="sql-error" class="sql-error-text"></div>
+  </section>
+
+  <div id="db-error-alert" class="db-crash-alert" style="display:none;"></div>
+
+  <section class="panel">
+    <div class="panel-title">users テーブル（会員・管理者・所持金）</div>
+    <div class="table-wrap"><table id="users-table"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">items テーブル（is_public: 1=公開, 0=非公開）</div>
+    <div class="table-wrap"><table id="items-table"></table></div>
+  </section>
+
+  <section class="panel">
+    <div class="panel-title">orders テーブル（購入履歴）</div>
+    <div class="table-wrap"><table id="orders-table"></table></div>
+  </section>
+
+  <script src="{{ url_for('static', filename='js/monitor.js') }}"></script>
+</body>
+</html>

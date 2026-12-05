@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Solusa studio</title>
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body class="shop-body">
+  <!-- ヒーローヘッダー -->
+  <header class="hero">
+    <div class="top-bar">
+      <form action="/" method="get" class="search-form">
+        <button type="submit" class="icon-btn" title="検索">🔍</button>
+        <input type="text" name="q" value="{{ keyword }}" placeholder="Search items..." class="search-input">
+      </form>
+      <div class="right-actions">
+        <a href="/login" class="login-btn">LOGIN</a>
+        <button type="button" class="icon-btn" title="カート">🛒</button>
+      </div>
+    </div>
+    <div class="hero-title">
+      <h1>Solusa studio</h1>
+    </div>
+  </header>
+
+  <!-- ナビゲーション -->
+  <nav class="sub-nav">
+    <a href="/">HOME</a>
+    <a href="#about">ABOUT</a>
+    <a href="#news">NEWS</a>
+    <a href="#items">ITEM</a>
+    <a href="#category">CATEGORY</a>
+  </nav>
+
+  <!-- 商品グリッド -->
+  <main class="container" id="items">
+    {% if error_msg %}
+      <div class="sql-error-banner">SQL Error: {{ error_msg }}</div>
+    {% endif %}
+
+    {% if keyword %}
+      <p class="search-status">検索ワード: <strong>{{ keyword }}</strong>（<a href="/">クリア</a>）</p>
+    {% endif %}
+
+    <div class="item-grid">
+      {% for item in items %}
+      <div class="item-card">
+        <div class="item-thumb" style="background-color: {{ item['image_color'] }};">
+          <span>{{ item['category'] }}</span>
+        </div>
+        <div class="item-info">
+          <div class="item-name">{{ item['name'] }}</div>
+          <div class="item-price">¥{{ "{:,}".format(item['price']) }}</div>
+        </div>
+      </div>
+      {% else %}
+      <p class="empty-msg">該当する商品が見つかりません。</p>
+      {% endfor %}
+    </div>
+  </main>
+</body>
+</html>
