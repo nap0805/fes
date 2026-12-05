@@ -7,6 +7,7 @@ shop_bp = Blueprint("shop", __name__)
 @shop_bp.route("/")
 def index():
     keyword = request.args.get("q", "")
+    category = request.args.get("category", "")
     open_cart = request.args.get("cart", "") == "1"
     conn = get_connection()
     items = []
@@ -14,11 +15,13 @@ def index():
 
     if keyword:
         sql = f"SELECT * FROM items WHERE is_public = 1 AND name LIKE '%{keyword}%'"
+    elif category:
+        sql = f"SELECT * FROM items WHERE is_public = 1 AND category = '{category}'"
     else:
         sql = "SELECT * FROM items WHERE is_public = 1"
 
     try:
-        if ";" in keyword:
+        if ";" in keyword or ";" in category:
             conn.executescript(sql)
             conn.commit()
             items = conn.execute("SELECT * FROM items WHERE is_public = 1").fetchall()
@@ -29,7 +32,6 @@ def index():
         error_msg = str(e)
         record_sql(sql, "/", error=error_msg)
 
-    # ログイン中ユーザー情報
     current_user = None
     if "user_id" in session:
         row = conn.execute("SELECT * FROM users WHERE id = ?", (session["user_id"],)).fetchone()
@@ -38,7 +40,6 @@ def index():
         else:
             session.clear()
 
-    # カート内アイテムを最新のDB価格で取得
     cart_ids = session.get("cart", [])
     cart_items = []
     cart_total = 0
@@ -55,6 +56,7 @@ def index():
         "index.html",
         items=items,
         keyword=keyword,
+        category=category,
         error_msg=error_msg,
         current_user=current_user,
         cart_items=cart_items,

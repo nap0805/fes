@@ -34,8 +34,6 @@
 
   <nav class="sub-nav">
     <a href="/">HOME</a>
-    <a href="#about">ABOUT</a>
-    <a href="#news">NEWS</a>
     <a href="#items">ITEM</a>
     <a href="#category">CATEGORY</a>
   </nav>
@@ -56,12 +54,15 @@
     {% if keyword %}
       <p class="search-status">検索ワード: <strong>{{ keyword }}</strong>（<a href="/">クリア</a>）</p>
     {% endif %}
+    {% if category %}
+      <p class="search-status">カテゴリ絞り込み: <strong>{{ category }}</strong>（<a href="/">すべて表示</a>）</p>
+    {% endif %}
 
     <div class="item-grid">
       {% for item in items %}
       <div class="item-card">
-        <div class="item-thumb" style="background-color: {{ item['image_color'] }};">
-          <span>{{ item['category'] }}</span>
+        <div class="item-thumb">
+          <img src="{{ url_for('static', filename='images/' + item['image_file']) }}" alt="{{ item['name'] }}">
         </div>
         <div class="item-info-row">
           <div>
@@ -77,6 +78,17 @@
       <p class="empty-msg">該当する商品が見つかりません。</p>
       {% endfor %}
     </div>
+
+    <!-- カテゴリセクション -->
+    <section class="category-section" id="category">
+      <h2 class="section-heading">CATEGORY</h2>
+      <div class="category-grid">
+        <a href="/?category=BAG" class="category-card">
+          <img src="{{ url_for('static', filename='images/bag_icon.jpg') }}" alt="BAG">
+          <span>BAG</span>
+        </a>
+      </div>
+    </section>
   </main>
 
   <!-- カート一覧モーダル -->
@@ -93,7 +105,7 @@
             {% for c_item in cart_items %}
             <li class="cart-list-item">
               <div class="cart-item-left">
-                <span class="cart-color-dot" style="background-color: {{ c_item['image_color'] }};"></span>
+                <img src="{{ url_for('static', filename='images/' + c_item['image_file']) }}" alt="{{ c_item['name'] }}" class="cart-item-thumb">
                 <div>
                   <div class="cart-item-name">{{ c_item['name'] }}</div>
                   <div class="cart-item-price">¥{{ "{:,}".format(c_item['price']) }}</div>

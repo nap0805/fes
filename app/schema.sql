@@ -16,7 +16,7 @@ CREATE TABLE items (
     category TEXT NOT NULL,
     price INTEGER NOT NULL,
     is_public INTEGER NOT NULL DEFAULT 1,
-    image_color TEXT NOT NULL DEFAULT '#1f2937'
+    image_file TEXT NOT NULL
 );
 
 CREATE TABLE orders (
@@ -27,17 +27,16 @@ CREATE TABLE orders (
     created_at TEXT DEFAULT CURRENT_TIMESTAMP
 );
 
--- 初期ユーザーデータ（平文パスワードでSQLiの可視化を分かりやすくする）
+-- 初期ユーザーデータ
 INSERT INTO users (username, password, role, balance) VALUES
 ('admin', 'SuperSecretAdminPass2026!', 'admin', 9999999),
 ('guest', 'guest123', 'user', 10000),
 ('alice', 'alice_pw', 'user', 25000);
 
--- 初期商品データ（is_public = 0 は通常検索で隠される非公開・秘密商品）
-INSERT INTO items (name, category, price, is_public, image_color) VALUES
-('Black Shirts', 'SHIRTS', 13200, 1, '#1e242b'),
-('Green Knit Pants', 'PANTS', 18700, 1, '#15803d'),
-('Bamboo Clutch Bag', 'BAG', 12100, 1, '#b45309'),
-('Organic Cotton Shirts', 'SHIRTS', 15400, 1, '#e5e7eb'),
-('Secret Prototype Jacket', 'SECRET', 0, 0, '#991b1b'),
-('Admin Master Key Card', 'SECRET', 999999, 0, '#4c1d95');
+-- 初期商品データ（bag_01〜04は公開、bag_05は検索SQLiで出現する非公開アイテム）
+INSERT INTO items (name, category, price, is_public, image_file) VALUES
+('Minimal Leather Tote', 'BAG', 14800, 1, 'bag_01.jpg'),
+('Canvas Everyday Shoulder', 'BAG', 9800, 1, 'bag_02.jpg'),
+('Structured Crossbody Bag', 'BAG', 16500, 1, 'bag_03.jpg'),
+('Compact Utility Pouch', 'BAG', 7400, 1, 'bag_04.jpg'),
+('Archive Limited Trunk [SECRET]', 'BAG', 999999, 0, 'bag_05.jpg');
