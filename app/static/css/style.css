@@ -225,3 +225,16 @@ td.changed { animation: flashRed 1.5s ease; }
   font-weight: 600;
   letter-spacing: 0.08em;
 }
+/* --- カテゴリ専用ビュー用スタイル --- */
+.sub-nav a.active {
+  text-decoration: underline;
+  text-underline-offset: 6px;
+}
+.category-view {
+  padding-top: 8px;
+}
+.category-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(170px, 1fr));
+  gap: 20px;
+}

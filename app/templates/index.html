@@ -33,9 +33,9 @@
   </header>
 
   <nav class="sub-nav">
-    <a href="/">HOME</a>
-    <a href="#items">ITEM</a>
-    <a href="#category">CATEGORY</a>
+    <a href="/" class="{{ 'active' if not view_mode and not category else '' }}">HOME</a>
+    <a href="/#items">ITEM</a>
+    <a href="/?view=categories" class="{{ 'active' if view_mode == 'categories' else '' }}">CATEGORY</a>
   </nav>
 
   <main class="container" id="items">
@@ -51,44 +51,51 @@
       <div class="sql-error-banner">SQL Error: {{ error_msg }}</div>
     {% endif %}
 
-    {% if keyword %}
-      <p class="search-status">検索ワード: <strong>{{ keyword }}</strong>（<a href="/">クリア</a>）</p>
-    {% endif %}
-    {% if category %}
-      <p class="search-status">カテゴリ絞り込み: <strong>{{ category }}</strong>（<a href="/">すべて表示</a>）</p>
-    {% endif %}
-
-    <div class="item-grid">
-      {% for item in items %}
-      <div class="item-card">
-        <div class="item-thumb">
-          <img src="{{ url_for('static', filename='images/' + item['image_file']) }}" alt="{{ item['name'] }}">
+    {% if view_mode == 'categories' %}
+      <!-- カテゴリ専用ビュー（商品は非表示） -->
+      <section class="category-view">
+        <h2 class="section-heading">SELECT CATEGORY</h2>
+        <div class="category-grid">
+          {% for cat in categories %}
+          <a href="/?category={{ cat }}" class="category-card">
+            <img src="{{ url_for('static', filename='images/' + cat.lower() + '_icon.jpg') }}" alt="{{ cat }}">
+            <span>{{ cat }}</span>
+          </a>
+          {% endfor %}
         </div>
-        <div class="item-info-row">
-          <div>
-            <div class="item-name">{{ item['name'] }}</div>
-            <div class="item-price">¥{{ "{:,}".format(item['price']) }}</div>
+      </section>
+    {% else %}
+      <!-- 商品一覧ビュー -->
+      {% if keyword %}
+        <p class="search-status">検索ワード: <strong>{{ keyword }}</strong>（<a href="/">クリア</a>）</p>
+      {% endif %}
+      {% if category %}
+        <p class="search-status">
+          CATEGORY: <strong>{{ category }}</strong>（<a href="/?view=categories">カテゴリ一覧へ戻る</a> / <a href="/">全商品表示</a>）
+        </p>
+      {% endif %}
+
+      <div class="item-grid">
+        {% for item in items %}
+        <div class="item-card">
+          <div class="item-thumb">
+            <img src="{{ url_for('static', filename='images/' + item['image_file']) }}" alt="{{ item['name'] }}">
           </div>
-          <form action="/cart/add/{{ item['id'] }}" method="post">
-            <button type="submit" class="buy-btn">ADD TO CART</button>
-          </form>
+          <div class="item-info-row">
+            <div>
+              <div class="item-name">{{ item['name'] }}</div>
+              <div class="item-price">¥{{ "{:,}".format(item['price']) }}</div>
+            </div>
+            <form action="/cart/add/{{ item['id'] }}" method="post">
+              <button type="submit" class="buy-btn">ADD TO CART</button>
+            </form>
+          </div>
         </div>
+        {% else %}
+        <p class="empty-msg">該当する商品はまだ登録されていません。</p>
+        {% endfor %}
       </div>
-      {% else %}
-      <p class="empty-msg">該当する商品が見つかりません。</p>
-      {% endfor %}
-    </div>
-
-    <!-- カテゴリセクション -->
-    <section class="category-section" id="category">
-      <h2 class="section-heading">CATEGORY</h2>
-      <div class="category-grid">
-        <a href="/?category=BAG" class="category-card">
-          <img src="{{ url_for('static', filename='images/bag_icon.jpg') }}" alt="BAG">
-          <span>BAG</span>
-        </a>
-      </div>
-    </section>
+    {% endif %}
   </main>
 
   <!-- カート一覧モーダル -->

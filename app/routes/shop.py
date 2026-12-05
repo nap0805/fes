@@ -3,34 +3,39 @@ from db import get_connection, record_sql
 
 shop_bp = Blueprint("shop", __name__)
 
+CATEGORIES = ["TOPS", "PANTS", "BAGS", "SHOES", "ACCESSORIES"]
+
 
 @shop_bp.route("/")
 def index():
     keyword = request.args.get("q", "")
     category = request.args.get("category", "")
+    view_mode = request.args.get("view", "")
     open_cart = request.args.get("cart", "") == "1"
+
     conn = get_connection()
     items = []
     error_msg = None
 
-    if keyword:
-        sql = f"SELECT * FROM items WHERE is_public = 1 AND name LIKE '%{keyword}%'"
-    elif category:
-        sql = f"SELECT * FROM items WHERE is_public = 1 AND category = '{category}'"
-    else:
-        sql = "SELECT * FROM items WHERE is_public = 1"
-
-    try:
-        if ";" in keyword or ";" in category:
-            conn.executescript(sql)
-            conn.commit()
-            items = conn.execute("SELECT * FROM items WHERE is_public = 1").fetchall()
+    if view_mode != "categories":
+        if keyword:
+            sql = f"SELECT * FROM items WHERE is_public = 1 AND name LIKE '%{keyword}%'"
+        elif category:
+            sql = f"SELECT * FROM items WHERE is_public = 1 AND category = '{category}'"
         else:
-            items = conn.execute(sql).fetchall()
-        record_sql(sql, "/")
-    except Exception as e:
-        error_msg = str(e)
-        record_sql(sql, "/", error=error_msg)
+            sql = "SELECT * FROM items WHERE is_public = 1"
+
+        try:
+            if ";" in keyword or ";" in category:
+                conn.executescript(sql)
+                conn.commit()
+                items = conn.execute("SELECT * FROM items WHERE is_public = 1").fetchall()
+            else:
+                items = conn.execute(sql).fetchall()
+            record_sql(sql, "/")
+        except Exception as e:
+            error_msg = str(e)
+            record_sql(sql, "/", error=error_msg)
 
     current_user = None
     if "user_id" in session:
@@ -55,8 +60,10 @@ def index():
     return render_template(
         "index.html",
         items=items,
+        categories=CATEGORIES,
         keyword=keyword,
         category=category,
+        view_mode=view_mode,
         error_msg=error_msg,
         current_user=current_user,
         cart_items=cart_items,
