@@ -31,7 +31,12 @@ CREATE TABLE orders (
 INSERT INTO users (username, password, role, balance) VALUES
 ('admin', 'SuperSecretAdminPass2026!', 'admin', 9999999),
 ('guest', 'guest123', 'user', 10000),
-('alice', 'alice_pw', 'user', 25000);
+('alice', 'alice_pw', 'user', 25000),
+('社長の山田', 'yamada_shacho_1975', 'user', 5000000),
+('パスワードは1234', '1234', 'user', 3000),
+('絶対にハッキングされない男', 'muteki_no_pw_777', 'user', 777777),
+('金欠の大学生', 'ramen_tabetai', 'user', 150),
+('VIP会員_鈴木', 'suzuki_vip_2026', 'user', 1200000);
 
 -- TOPS (01〜06)
 INSERT INTO items (name, category, price, is_public, image_file) VALUES
