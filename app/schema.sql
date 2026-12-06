@@ -73,5 +73,5 @@ INSERT INTO items (name, category, price, is_public, image_file) VALUES
 ('Pave Round Pendant Necklace', 'ACCESSORIES', 29700, 1, 'accessories_03.jpg'),
 ('Signet & Stone Silver Rings', 'ACCESSORIES', 14300, 1, 'accessories_04.jpg'),
 ('Vintage Gemstone Cocktail Ring', 'ACCESSORIES', 38500, 1, 'accessories_05.jpg'),
-('Minimalist Metal Bangle Set', 'ACCESSORIES', 12100, 1, 'accessories_06.jpg');
+('Minimalist Metal Bangle Set', 'ACCESSORIES', 12100, 1, 'accessories_06.jpg'),
 ('社長の鍵(非表示)', 'ACCESSORIES', 999999, 0, 'accessories_07.jpg');
